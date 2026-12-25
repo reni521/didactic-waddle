@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="Исследуйте шесть вкусов Monster Energy в интерактивной 3D-коллекции и познакомьтесь с историей бренда.">
+  <title>Monster Energy — Коллекция вкусов</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css?v=12">
+  <link rel="stylesheet" href="css/collection.css?v=12">
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/effects.css?v=12">
+  <script defer src="js/monster.bundle.js?v=12"></script>
+  <link rel="stylesheet" href="css/showroom.css?v=12">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="claw" viewBox="0 0 155 248">
+        <path fill="currentColor" d="M8 5L20 13 27 9 44 31 40 39 48 59 44 62 50 86 47 97 51 115 47 135 48 154 43 171 43 189 36 207 32 243 28 216 27 195 30 180 26 167 28 143 24 126 26 109 21 91 23 78 17 61 19 48 12 33 14 25 4 11Z M59 8L71 14 80 7 92 20 99 37 94 44 102 63 96 76 100 90 94 107 97 124 90 144 91 158 84 179 82 201 73 233 71 206 68 188 72 163 68 148 72 131 68 112 72 100 66 78 69 65 61 47 64 36 55 21Z M111 15L124 19 136 5 146 9 143 24 151 33 143 54 144 68 138 83 138 104 131 124 132 140 123 161 121 183 111 203 103 226 105 205 103 190 109 169 107 154 113 133 111 118 117 98 115 79 121 59 118 46 122 35 108 26Z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#collection">К коллекции</a>
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Monster Energy — главная">
+        <svg aria-hidden="true"><use href="#claw"/></svg>
+        <span>MONSTER<small>ENERGY</small></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#collection">Вкусы</a>
+        <a href="#history">История</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="collection" id="collection" aria-label="Коллекция вкусов Monster Energy" aria-roledescription="карусель">
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div class="container collection-inner">
+        <h1 class="hero-heading"><span>MONSTER</span> <span>ENERGY</span></h1>
+        <div class="showcase">
+          <div class="orbit" aria-hidden="true"><span></span></div>
+          <div id="stage" tabindex="0" role="group" aria-label="Тяните центральную банку для вращения вокруг оси. Тяните фон для смены вкуса. Shift и стрелки поворачивают банку. Home возвращает этикетку вперёд."></div>
+          <picture id="loading" class="collection-poster">
+            <source media="(max-width: 759px)" srcset="assets/images/collection-mobile.png">
+            <img src="assets/images/collection-desktop.png" alt="Коллекция Monster Energy с банкой Original в центре" fetchpriority="high">
+          </picture>
+          <button type="button" class="arrow prev" id="prev" aria-label="Предыдущий вкус"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="arrow next" id="next" aria-label="Следующий вкус"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="rotation-tools">
+          <label class="rotation-guide" for="spin-slider"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C5 6 2 9 2 12c0 4 6 7 14 7s14-3 14-7c0-3-3-6-8-7M6 2l5 3-4 4"/><path d="M14 4h4v11h-4z"/></svg>Поворот банки</label>
+          <div class="rotation-scale"><input type="range" id="spin-slider" min="0" max="360" step="1" value="0" aria-label="Поворот банки в градусах"></div>
+          <span id="spin-readout" aria-label="Угол поворота">0°</span>
+          <button type="button" id="spin-reset" disabled aria-label="Вернуть банку лицевой стороной" title="Сбросить поворот"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.8 7M3 4v7h7"/></svg></button>
+        </div>
+        <div class="collection-controls">
+          <div class="flavor-info" id="details" aria-live="polite" aria-atomic="true">
+            <span id="series">Monster Energy</span>
+            <h2 id="name">Original</h2>
+            <p id="description">Классический сладкий вкус с лёгкой кислинкой и цитрусовым послевкусием.</p>
+          </div>
+          <div class="picker">
+            <div class="picker-head"><span>Выберите вкус</span><span id="counter">01 / 06</span></div>
+            <div id="flavors" role="group" aria-label="Выбор вкуса"></div>
+          </div>
+          <div class="gesture">
+            <svg viewBox="0 0 52 24" width="52" height="24" aria-hidden="true"><path d="M2 12h48M9 5l-7 7 7 7M43 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="26" cy="12" r="5" fill="currentColor"/></svg>
+            <span>Тяните банку, чтобы вращать её.<br>Тяните фон, чтобы сменить вкус.</span>
+          </div>
+        </div>
+      </div>
+      <noscript>Для просмотра интерактивной коллекции включите JavaScript.</noscript>
+    </section>
+    <section class="history" id="history" aria-labelledby="history-title">
+      <div class="container history-grid">
+        <div class="history-intro">
+          <svg class="history-mark" aria-hidden="true"><use href="#claw"/></svg>
+          <h2 id="history-title">История<br>Monster</h2>
+          <p>От калифорнийской компании по производству соков до бренда, знакомого поклонникам мотоспорта, скейтбординга и тяжёлой музыки.</p>
+        </div>
+        <ol class="timeline">
+          <li><time datetime="1935">1935</time><div><h3>Начало в Калифорнии</h3><p>Хьюберт Хансен и его сыновья начинают продавать свежие соки киностудиям и магазинам Лос-Анджелеса. Так начинается история компании Hansen’s.</p></div></li>
+          <li><time datetime="2002">2002</time><div><h3>Появление Monster Energy</h3><p>Hansen Natural выпускает Monster Energy в большой чёрной банке с тремя зелёными следами когтей. Первый вкус сегодня известен как Original.</p></div></li>
+          <li><time datetime="2007">2007</time><div><h3>Кофейная серия</h3><p>В линейке появляется Java Monster. Компания сочетает вкус кофейного напитка с формулой энергетика и выходит за пределы классических газированных вкусов.</p></div></li>
+          <li><time datetime="2012">2012</time><div><h3>Новое имя и белая банка</h3><p>Hansen Natural меняет название на Monster Beverage Corporation. В том же году выходит Zero Ultra — цитрусовый энергетик без сахара в белой банке.</p></div></li>
+          <li><time datetime="2015">2015</time><div><h3>Международное партнёрство</h3><p>Monster и The Coca-Cola Company завершают стратегическую сделку. Благодаря партнёрству напитки Monster получают доступ к более широкой сети дистрибуции.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="Monster Energy — наверх"><svg aria-hidden="true"><use href="#claw"/></svg><span>MONSTER<small>ENERGY</small></span></a>
+      <p>Неофициальный проект о Monster Energy. 3D-модели стилизованы. Товарные знаки принадлежат их владельцам.</p>
+      <a class="back-top" href="#top">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
